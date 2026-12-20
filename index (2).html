@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mental Health Prediction System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Mental Health Prediction System home">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="currentColor"/>
+          <path d="M14 21s-7-4.3-7-9.2A3.9 3.9 0 0 1 14 9.5a3.9 3.9 0 0 1 7 2.3C21 16.700 14 21 14 21Z" fill="#fff"/>
+        </svg>
+        <span>MindMetrics</span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="#assessment">Assessment</a>
+        <a href="#result">Result</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero__inner">
+        <h1>Mental Health Prediction System</h1>
+        <p class="hero__lead">Share a few details about your study habits, sleep and social media use. Our model returns a predicted mental health score in seconds.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#assessment">Start assessment</a>
+          <a class="btn btn--ghost" href="#about">How it works</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <svg viewBox="0 0 400 220" fill="none">
+          <path class="pulse" d="M0 120h110l22-60 36 120 28-90 20 30h184" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="assessment">
+      <div class="container">
+        <div class="section__head">
+          <h2>Your assessment</h2>
+          <p>All fields are required. Hours are per day unless noted.</p>
+        </div>
+
+        <form id="predictForm" novalidate>
+
+          <fieldset class="card">
+            <legend>About you</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="Age">Age</label>
+                <input type="number" id="Age" name="Age" min="0" max="100" step="1" placeholder="e.g. 21" inputmode="numeric">
+                <small class="hint">Whole number, 0 to 100</small>
+                <span class="error-text" data-error-for="Age"></span>
+              </div>
+
+              <div class="field">
+                <span class="label" id="genderLabel">Gender</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="genderLabel">
+                  <input type="radio" id="Gender_Male" name="Gender" value="Male">
+                  <label for="Gender_Male">Male</label>
+                  <input type="radio" id="Gender_Female" name="Gender" value="Female">
+                  <label for="Gender_Female">Female</label>
+                </div>
+                <span class="error-text" data-error-for="Gender"></span>
+              </div>
+
+              <div class="field">
+                <label for="Country">Country</label>
+                <select id="Country" name="Country">
+                  <option value="">Select your country</option>
+                  <option>India</option>
+                  <option>USA</option>
+                  <option>Canada</option>
+                  <option>Australia</option>
+                  <option>UK</option>
+                  <option>Germany</option>
+                  <option>Mexico</option>
+                  <option>Turkey</option>
+                  <option>France</option>
+                  <option>Other</option>
+                </select>
+                <small class="hint">Pick "Other" if your country isn't listed</small>
+                <span class="error-text" data-error-for="Country"></span>
+              </div>
+
+              <div class="field">
+                <label for="Academic_Level">Academic level</label>
+                <select id="Academic_Level" name="Academic_Level">
+                  <option value="">Select your level</option>
+                  <option>High School</option>
+                  <option>Undergraduate</option>
+                  <option>Graduate</option>
+                  <option>Postgraduate</option>
+                </select>
+                <span class="error-text" data-error-for="Academic_Level"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Social media use</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="Most_Used_Platform">Most used platform</label>
+                <select id="Most_Used_Platform" name="Most_Used_Platform">
+                  <option value="">Select a platform</option>
+                  <option>Facebook</option>
+                  <option>LinkedIn</option>
+                  <option>Instagram</option>
+                  <option>Snapchat</option>
+                  <option>Twitter</option>
+                  <option>YouTube</option>
+                  <option>TikTok</option>
+                  <option>LINE</option>
+                  <option>KakaoTalk</option>
+                  <option>VKontakte</option>
+                  <option>Whatsapp</option>
+                  <option>WeChat</option>
+                </select>
+                <span class="error-text" data-error-for="Most_Used_Platform"></span>
+              </div>
+
+              <div class="field">
+                <label for="Purpose_Of_Use">Main purpose of use</label>
+                <select id="Purpose_Of_Use" name="Purpose_Of_Use">
+                  <option value="">Select a purpose</option>
+                  <option>Networking</option>
+                  <option>Education</option>
+                  <option>Entertainment</option>
+                  <option>News</option>
+                </select>
+                <span class="error-text" data-error-for="Purpose_Of_Use"></span>
+              </div>
+
+              <div class="field">
+                <label for="Avg_Daily_Usage_Hours">Average daily usage (hours)</label>
+                <input type="number" id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.1" placeholder="e.g. 4.5" inputmode="decimal">
+                <small class="hint">0 to 24 hours</small>
+                <span class="error-text" data-error-for="Avg_Daily_Usage_Hours"></span>
+              </div>
+
+              <div class="field">
+                <label for="Daily_Unlocks">Phone unlocks per day</label>
+                <input type="number" id="Daily_Unlocks" name="Daily_Unlocks" min="0" step="1" placeholder="e.g. 60" inputmode="numeric">
+                <small class="hint">Whole number, 0 or more</small>
+                <span class="error-text" data-error-for="Daily_Unlocks"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="card">
+            <legend>Daily routine and wellbeing</legend>
+            <div class="grid">
+              <div class="field">
+                <label for="Study_Hours">Study hours</label>
+                <input type="number" id="Study_Hours" name="Study_Hours" min="0" max="24" step="0.1" placeholder="e.g. 3" inputmode="decimal">
+                <small class="hint">0 to 24 hours</small>
+                <span class="error-text" data-error-for="Study_Hours"></span>
+              </div>
+
+              <div class="field">
+                <label for="Physical_Activity_Hours">Physical activity hours</label>
+                <input type="number" id="Physical_Activity_Hours" name="Physical_Activity_Hours" min="0" max="24" step="0.1" placeholder="e.g. 1" inputmode="decimal">
+                <small class="hint">0 to 24 hours</small>
+                <span class="error-text" data-error-for="Physical_Activity_Hours"></span>
+              </div>
+
+              <div class="field">
+                <label for="Sleep_Hours_Per_Night">Sleep hours per night</label>
+                <input type="number" id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.1" placeholder="e.g. 7" inputmode="decimal">
+                <small class="hint">0 to 24 hours</small>
+                <span class="error-text" data-error-for="Sleep_Hours_Per_Night"></span>
+              </div>
+
+              <div class="field field--wide">
+                <span class="label" id="stressLabel">Stress level</span>
+                <div class="segmented segmented--four" role="radiogroup" aria-labelledby="stressLabel">
+                  <input type="radio" id="Stress_Low" name="Stress_Level" value="Low">
+                  <label for="Stress_Low">Low</label>
+                  <input type="radio" id="Stress_Medium" name="Stress_Level" value="Medium">
+                  <label for="Stress_Medium">Medium</label>
+                  <input type="radio" id="Stress_High" name="Stress_Level" value="High">
+                  <label for="Stress_High">High</label>
+                  <input type="radio" id="Stress_VeryHigh" name="Stress_Level" value="Very High">
+                  <label for="Stress_VeryHigh">Very High</label>
+                </div>
+                <span class="error-text" data-error-for="Stress_Level"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="alert alert--error" id="errorBox" role="alert" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
+            <div>
+              <strong id="errorTitle">Something went wrong</strong>
+              <p id="errorMessage"></p>
+              <ul id="errorList"></ul>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn--primary btn--lg" id="predictBtn">Predict my score</button>
+            <button type="button" class="btn btn--ghost btn--lg" id="resetBtn">Reset form</button>
+          </div>
+        </form>
+
+        <div class="loading" id="loading" role="status" aria-live="polite" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Analyzing your responses...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="result" hidden>
+      <div class="container">
+        <article class="result" id="resultCard" aria-live="polite" tabindex="-1">
+          <h2>Your Prediction Result</h2>
+          <p class="result__label">Predicted mental health score</p>
+          <div class="result__score" id="scoreValue">0</div>
+
+          <h3>Details you submitted</h3>
+          <dl class="summary" id="summaryList"></dl>
+
+          <div class="actions actions--center">
+            <button type="button" class="btn btn--ghost" id="clearBtn">Clear result</button>
+            <a class="btn btn--primary" href="#assessment">Try different answers</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <h2>About this tool</h2>
+        </div>
+        <p>This system sends your answers to a trained machine learning model and shows the score it predicts. It is built for learning and exploration. It does not diagnose any condition and does not replace advice from a qualified health professional.</p>
+        <p>If you are struggling, please reach out to a doctor, counselor or someone you trust.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>&copy; <span id="year"></span> MindMetrics. Mental Health Prediction System.</span>
+      <span>For educational use only. Not medical advice.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
