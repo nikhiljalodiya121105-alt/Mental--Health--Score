@@ -1,6 +1,6 @@
 "use strict";
 
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "https://mental-health-score-t5na.onrender.com";
 
 /* Field definitions mirror the backend StudentData model exactly. */
 const FIELDS = [
