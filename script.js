@@ -1,6 +1,8 @@
 "use strict";
 
-const API_URL = "const API_URL = "https://mental-health-score-t5na.onrender.com/predict";";
+
+const API_URL = "https://mental-health-score-t5na.onrender.com/predict";
+
 
 /* Field definitions mirror the backend StudentData model exactly. */
 const FIELDS = [
